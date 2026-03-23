@@ -32,12 +32,12 @@ export default function KutuTasarimiPage() {
 
         <section className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
           <article className="min-w-0 self-start overflow-hidden rounded-3xl border border-[#2958da]/20 bg-white shadow-sm">
-            <div className="relative flex h-[220px] w-full items-center justify-center bg-transparent p-5 sm:h-[280px] sm:p-8 md:h-[340px]">
-              <Image src="/rkologo.png" alt="Kutu görseli" fill className="object-contain p-5 sm:p-8" priority />
+            <div className="relative flex h-[180px] w-full items-center justify-center bg-transparent p-4 sm:h-[230px] sm:p-6 md:h-[280px]">
+              <Image src="/rkologo.png" alt="Kutu görseli" fill className="object-contain p-6 sm:p-10" priority />
             </div>
             <div className="space-y-3 border-t border-slate-200 p-4">
               <p className="text-sm font-semibold text-slate-700">İçerik Önizlemesi</p>
-              <div className="relative h-[200px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 sm:h-[230px]">
+              <div className="relative h-[260px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 sm:h-[320px]">
                 {!previewFile && (
                   <div className="flex h-full items-center justify-center px-4 text-center text-xs text-slate-500">
                     Tasarim dosyasi yuklendiginde burada gorunur.
