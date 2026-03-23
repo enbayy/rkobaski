@@ -14,16 +14,15 @@ export default function Footer() {
     <footer className="mt-auto border-t border-[#2958da]/20 bg-white">
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-3 lg:px-10">
         <div className="space-y-3">
-          <Link href="/" className="inline-flex">
+          <Link href="/" className="inline-flex leading-none">
             <Image
-              src="/rkologo.png"
+              src="/favicon.ico"
               alt="RKO Tasarım logosu"
-              width={160}
-              height={50}
-              className="h-10 w-auto"
+              width={180}
+              height={60}
+              className="block h-16 w-auto"
             />
           </Link>
-          <h2 className="text-base font-bold text-[#1f2f57]">RKO Tasarım</h2>
           <p className="max-w-sm text-sm text-slate-700">
             Oyun kartı ve ambalaj kutu tasarımında baskı süreçlerine uyumlu, üretim odaklı profesyonel çözümler.
           </p>

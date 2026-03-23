@@ -39,7 +39,7 @@ export default function OyunKartiTasarimiPage() {
         </header>
 
         <section className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <article className="self-start overflow-hidden rounded-3xl border border-[#2958da]/20 bg-white shadow-sm">
+          <article className="min-w-0 self-start overflow-hidden rounded-3xl border border-[#2958da]/20 bg-white shadow-sm">
             <div className="relative flex h-[220px] w-full items-center justify-center bg-transparent p-5 sm:h-[280px] sm:p-8 md:h-[340px]">
               <Image
                 src="/rkologo.png"
@@ -85,7 +85,7 @@ export default function OyunKartiTasarimiPage() {
             </div>
           </article>
 
-          <form className="space-y-4 rounded-3xl border border-[#2958da]/20 bg-white p-4 shadow-sm sm:p-6 lg:p-7">
+          <form className="min-w-0 space-y-4 rounded-3xl border border-[#2958da]/20 bg-white p-4 shadow-sm sm:p-6 lg:p-7">
             <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">Fiyat Hesapla</h2>
 
             <Select
@@ -127,7 +127,7 @@ export default function OyunKartiTasarimiPage() {
             <div className="space-y-2 rounded-2xl border border-[#2958da]/20 bg-white p-4 text-sm">
               <div className="flex items-center justify-between gap-3">
                 <span className="min-w-0 pr-2 text-slate-600">KDV KDV</span>
-                <span className="shrink-0 font-semibold text-right text-slate-900">%</span>
+                <span className="shrink-0 text-right font-semibold text-slate-900">%18</span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="min-w-0 pr-2 text-slate-600">Ara Toplam</span>
@@ -158,7 +158,7 @@ export default function OyunKartiTasarimiPage() {
 
 function Input({ label, type, placeholder, defaultValue }) {
   return (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="mb-2 block text-sm text-slate-700">{label}</span>
       <input
         type={type}
@@ -172,7 +172,7 @@ function Input({ label, type, placeholder, defaultValue }) {
 
 function Select({ label, options, value, onChange }) {
   return (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="mb-2 block text-sm text-slate-700">{label}</span>
       <select
         value={value}
@@ -212,7 +212,7 @@ function FileInput({ label, onFileChange }) {
   };
 
   return (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="mb-2 block text-sm text-slate-700">{label}</span>
       <input
         type="file"

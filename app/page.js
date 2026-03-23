@@ -7,8 +7,6 @@ import Navbar from "./components/navbar";
 const services = [
   {
     title: "Oyun Kartı Tasarımı",
-    description:
-      "Kart ölçüleri, taşma alanı, kesim payı ve baskı uyumluluğu ile profesyonel oyun kartı tasarımı.",
     href: "/oyun-karti-tasarimi",
     buttonText: "Oyun Kartı Sayfasına Git",
     accent: "from-white to-white",
@@ -17,8 +15,6 @@ const services = [
   },
   {
     title: "Ambalaj Kutu Tasarımı",
-    description:
-      "Mukavva, insert ve yüzey uygulama seçenekleriyle üretime uygun ambalaj kutu tasarım planlaması.",
     href: "/kutu-tasarimi",
     buttonText: "Ambalaj Kutu Tasarımı Sayfasına Git",
     accent: "from-white to-white",
@@ -80,20 +76,19 @@ export default function Home() {
           {services.map((service) => (
             <article
               key={service.href}
-              className={`flex h-full flex-col rounded-3xl border border-[#2958da]/20 bg-gradient-to-br ${service.accent} p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md`}
+              className={`flex h-full min-w-0 flex-col rounded-3xl border border-[#2958da]/20 bg-gradient-to-br ${service.accent} p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-6`}
             >
               <ServiceVisual type={service.visual} />
               <div className="flex-1">
-                <h3 className="min-h-[48px] text-xl font-bold text-slate-900 sm:min-h-[64px] sm:text-2xl">
+                <h3 className="min-h-[48px] text-lg leading-snug font-bold text-slate-900 sm:min-h-[64px] sm:text-2xl">
                   {service.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">{service.description}</p>
               </div>
               <Link
                 href={service.href}
-                className={`mt-6 inline-flex self-start rounded-xl px-4 py-2.5 text-xs font-semibold text-white transition sm:px-5 sm:text-sm ${service.buttonClass}`}
+                className={`mt-6 inline-flex max-w-full self-start rounded-xl px-4 py-2.5 text-[11px] font-semibold leading-snug text-white transition sm:px-5 sm:text-sm ${service.buttonClass}`}
               >
-                {service.buttonText}
+                <span className="break-words">{service.buttonText}</span>
               </Link>
             </article>
           ))}
@@ -110,7 +105,7 @@ export default function Home() {
             {orderSteps.map((step) => (
               <article
                 key={step.number}
-                className="rounded-2xl border border-[#2958da]/15 bg-white p-5"
+                className="min-w-0 rounded-2xl border border-[#2958da]/15 bg-white p-5"
               >
                 <div className="flex items-start gap-3">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2958da] text-sm font-bold text-white">
@@ -119,7 +114,7 @@ export default function Home() {
                   <div className="mt-0.5">
                     <StepIcon type={step.icon} />
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900">{step.title}</h3>
+                  <h3 className="text-base font-semibold text-slate-900 sm:text-lg">{step.title}</h3>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-slate-700">{step.description}</p>
               </article>
@@ -174,7 +169,7 @@ function StepIcon({ type }) {
 
 function ServiceVisual({ type }) {
   const cardBase =
-    "mb-5 flex h-[250px] flex-col overflow-hidden rounded-2xl border border-[#2958da]/20 bg-gradient-to-br from-[#f7f9ff] to-white p-3 sm:h-[290px] sm:p-4";
+    "mb-5 flex h-[230px] flex-col overflow-hidden rounded-2xl border border-[#2958da]/20 bg-gradient-to-br from-[#f7f9ff] to-white p-3 sm:h-[290px] sm:p-4";
   const [activeIndex, setActiveIndex] = useState(0);
 
   const slides =
@@ -206,7 +201,7 @@ function ServiceVisual({ type }) {
       </div>
       <div className="mt-4 flex flex-1 items-center justify-center gap-2 sm:gap-3">
         <SliderArrow direction="left" onClick={goPrev} />
-        <div className="flex h-[170px] w-[110px] flex-col items-center justify-center rounded-xl border border-[#2958da]/20 bg-white/80 p-2 shadow-sm sm:h-[210px] sm:w-[140px]">
+        <div className="flex h-[150px] w-[95px] flex-col items-center justify-center rounded-xl border border-[#2958da]/20 bg-white/80 p-2 shadow-sm sm:h-[210px] sm:w-[140px]">
           {currentSlide.content}
         </div>
         <SliderArrow direction="right" onClick={goNext} />
@@ -225,7 +220,7 @@ function SliderArrow({ direction, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={isLeft ? "Önceki görsel" : "Sonraki görsel"}
-      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#2958da]/25 bg-white text-[#2958da] transition hover:bg-[#2958da] hover:text-white"
+      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#2958da]/25 bg-white text-[#2958da] transition hover:bg-[#2958da] hover:text-white"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
         {isLeft ? <path d="m15 6-6 6 6 6" /> : <path d="m9 6 6 6-6 6" />}
