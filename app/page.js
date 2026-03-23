@@ -16,11 +16,11 @@ const services = [
     visual: "card",
   },
   {
-    title: "Kutu Tasarımı",
+    title: "Ambalaj Kutu Tasarımı",
     description:
-      "Mukavva, insert ve yüzey uygulama seçenekleriyle üretime uygun kutu tasarım planlaması.",
+      "Mukavva, insert ve yüzey uygulama seçenekleriyle üretime uygun ambalaj kutu tasarım planlaması.",
     href: "/kutu-tasarimi",
-    buttonText: "Kutu Tasarımı Sayfasına Git",
+    buttonText: "Ambalaj Kutu Tasarımı Sayfasına Git",
     accent: "from-white to-white",
     buttonClass: "bg-[#2958da] hover:bg-[#1f45b4]",
     visual: "box",
@@ -69,7 +69,7 @@ export default function Home() {
             Profesyonel Üretim Hazırlığı
           </p>
           <h2 className="text-2xl font-bold leading-tight sm:text-3xl md:text-5xl">
-            Oyun Kartı ve Kutu Tasarımı
+            Oyun Kartı ve Ambalaj Kutu Tasarımı
           </h2>
           <p className="max-w-3xl text-sm text-slate-600 sm:text-base">
             İhtiyacınız olan tasarım türünü seçin, detaylı forma ilgili hizmet sayfasından ulaşın.

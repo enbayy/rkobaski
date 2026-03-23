@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "RKO Tasarım | Oyun Kartı ve Kutu Tasarımı",
+  title: "RKO Tasarım | Oyun Kartı ve Ambalaj Kutu Tasarımı",
   description:
-    "RKO Tasarım ile oyun kartı ve kutu tasarımı taleplerinizi ölçü ve baskı detaylarıyla profesyonel şekilde iletin.",
+    "RKO Tasarım ile oyun kartı ve ambalaj kutu tasarımı taleplerinizi ölçü ve baskı detaylarıyla profesyonel şekilde iletin.",
   icons: {
     icon: "/rkologo.png",
     apple: "/rkologo.png",

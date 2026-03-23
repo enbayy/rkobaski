@@ -4,7 +4,7 @@ import Link from "next/link";
 const footerLinks = [
   { href: "/", label: "Anasayfa" },
   { href: "/oyun-karti-tasarimi", label: "Oyun Kartı Tasarımı" },
-  { href: "/kutu-tasarimi", label: "Kutu Tasarımı" },
+  { href: "/kutu-tasarimi", label: "Ambalaj Kutu Tasarımı" },
 ];
 
 export default function Footer() {
@@ -25,7 +25,7 @@ export default function Footer() {
           </Link>
           <h2 className="text-base font-bold text-[#1f2f57]">RKO Tasarım</h2>
           <p className="max-w-sm text-sm text-slate-700">
-            Oyun kartı ve kutu tasarımında baskı süreçlerine uyumlu, üretim odaklı profesyonel çözümler.
+            Oyun kartı ve ambalaj kutu tasarımında baskı süreçlerine uyumlu, üretim odaklı profesyonel çözümler.
           </p>
         </div>
 

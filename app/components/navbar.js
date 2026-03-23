@@ -7,7 +7,7 @@ import { useState } from "react";
 const navItems = [
   { href: "/", label: "ANASAYFA" },
   { href: "/oyun-karti-tasarimi", label: "OYUN KARTI TASARIMI" },
-  { href: "/kutu-tasarimi", label: "KUTU TASARIMI" },
+  { href: "/kutu-tasarimi", label: "AMBALAJ KUTU TASARIMI" },
 ];
 
 export default function Navbar({ currentPath = "/" }) {
