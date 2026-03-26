@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "../components/navbar";
@@ -9,6 +9,11 @@ export default function KutuTasarimiPage() {
   const [selectedModel, setSelectedModel] = useState("drawer");
   const [previewFile, setPreviewFile] = useState(null);
   const [customWineSize, setCustomWineSize] = useState({ en: "8", derinlik: "8", yukseklik: "32" });
+  const [selectedSizes, setSelectedSizes] = useState({
+    drawer: "3 cm x 9 cm x 3 cm",
+    hanger: "RH18i (6 cm x 6 cm x 6 cm)",
+    wine: "P48",
+  });
 
   useEffect(() => {
     return () => {
@@ -25,6 +30,12 @@ export default function KutuTasarimiPage() {
   }, [selectedModel]);
 
   const model = kutuModelleri.find((item) => item.id === selectedModel) ?? kutuModelleri[0];
+  const selectedSizeValue = selectedSizes[selectedModel] ?? model.olculer[0][0];
+  const selectedSizeText =
+    model.id === "wine"
+      ? model.olculer.find((item) => item[0] === selectedSizeValue)?.[1] ?? "8 cm x 8 cm x 32 cm"
+      : selectedSizeValue;
+  const parsedSize = parseSizeFromLabel(selectedSizeText);
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -74,9 +85,7 @@ export default function KutuTasarimiPage() {
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{model.aciklama}</p>
             </div>
 
-            {selectedModel === "wine" ? (
-              <DynamicWineBoxPreview size={customWineSize} />
-            ) : (
+            {selectedModel === "drawer" || selectedModel === "hanger" ? (
               <div className="relative h-[220px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:h-[280px]">
                 <Image
                   src={model.gorsel}
@@ -86,6 +95,11 @@ export default function KutuTasarimiPage() {
                   priority
                 />
               </div>
+            ) : (
+              <Interactive3DBoxPreview
+                model={model}
+                size={selectedModel === "wine" ? customWineSize : parsedSize}
+              />
             )}
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -128,7 +142,12 @@ export default function KutuTasarimiPage() {
               onChange={setSelectedModel}
               options={kutuModelleri.map((item) => ({ label: item.ad, value: item.id }))}
             />
-            <Select label="Olcu" options={model.olculer.map((item) => item[0])} />
+            <Select
+              label="Olcu"
+              value={selectedSizeValue}
+              onChange={(value) => setSelectedSizes((prev) => ({ ...prev, [selectedModel]: value }))}
+              options={model.olculer.map((item) => ({ label: item[0], value: item[0] }))}
+            />
             <Select label="Adet" options={model.adetFiyatlari.map((item) => item[0])} />
             {selectedModel === "wine" && (
               <div className="space-y-3 rounded-2xl border border-[#2958da]/20 bg-slate-50 p-4">
@@ -367,45 +386,238 @@ function InfoTable({ title, headers, rows }) {
   );
 }
 
-function DynamicWineBoxPreview({ size }) {
+function DynamicPackBoxPreview({ model, size }) {
   const en = parseDimension(size.en);
   const derinlik = parseDimension(size.derinlik);
   const yukseklik = parseDimension(size.yukseklik);
-
-  const onYuzGenislik = clamp(40 + en * 7, 60, 180);
-  const kutuYuksekligi = clamp(70 + yukseklik * 3, 110, 240);
-  const yanYuzDerinligi = clamp(16 + derinlik * 3, 20, 90);
+  const onYuzGenislik = clamp(40 + en * 7, 70, 170);
+  const kutuYuksekligi = clamp(80 + yukseklik * 4, 120, 238);
+  const yanYuzDerinligi = clamp(14 + derinlik * 3, 20, 88);
+  const isDrawer = model.id === "drawer";
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#2958da]">Canli Boyut Onizlemesi</p>
+      <div className="flex items-center justify-between">
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#2958da]">Olcuye Gore Kutu Onizlemesi</p>
+        <span className="text-xs text-slate-600">
+          {en} x {derinlik} x {yukseklik} cm
+        </span>
+      </div>
       <div className="mt-3 flex h-[220px] items-end justify-center sm:h-[280px]">
         <svg viewBox="0 0 320 280" className="h-full w-full max-w-[320px]">
-          <polygon
-            points={`${100 + onYuzGenislik},40 ${100 + onYuzGenislik + yanYuzDerinligi},25 ${100 + onYuzGenislik + yanYuzDerinligi},${
-              25 + kutuYuksekligi
-            } ${100 + onYuzGenislik},${40 + kutuYuksekligi}`}
-            fill="#4f7bff"
-            fillOpacity="0.85"
-          />
-          <rect x="100" y="40" width={onYuzGenislik} height={kutuYuksekligi} rx="6" fill="#2958da" />
-          <polygon
-            points={`100,40 ${100 + yanYuzDerinligi},25 ${100 + onYuzGenislik + yanYuzDerinligi},25 ${100 + onYuzGenislik},40`}
-            fill="#8fb0ff"
-          />
-          <text x="100" y="16" fill="#1e3a8a" fontSize="12" fontWeight="700">
-            En: {en} cm
-          </text>
-          <text x="206" y="16" fill="#1e3a8a" fontSize="12" fontWeight="700">
-            Derinlik: {derinlik} cm
-          </text>
-          <text x="20" y="155" fill="#1e3a8a" fontSize="12" fontWeight="700">
-            Yukseklik: {yukseklik} cm
-          </text>
+          {isDrawer ? (
+            <>
+              <rect
+                x={86}
+                y={56}
+                width={onYuzGenislik + 38}
+                height={kutuYuksekligi}
+                rx="7"
+                fill="#1f45b4"
+                fillOpacity="0.95"
+              />
+              <rect
+                x={100}
+                y={70}
+                width={onYuzGenislik}
+                height={clamp(kutuYuksekligi - 28, 80, 210)}
+                rx="6"
+                fill="#4f7bff"
+              />
+              <rect
+                x={100}
+                y={70}
+                width={16}
+                height={clamp(kutuYuksekligi - 28, 80, 210)}
+                fill="#7fa2ff"
+                fillOpacity="0.85"
+              />
+              <circle cx={100 + onYuzGenislik - 14} cy={70 + clamp(kutuYuksekligi - 28, 80, 210) / 2} r="6" fill="#ffffff" fillOpacity="0.8" />
+              <text x="88" y="48" fill="#1e3a8a" fontSize="11" fontWeight="700">
+                Cekmeceli govde + ic cekmece
+              </text>
+            </>
+          ) : (
+            <>
+              <polygon
+                points={`${100 + onYuzGenislik},56 ${100 + onYuzGenislik + yanYuzDerinligi},44 ${
+                  100 + onYuzGenislik + yanYuzDerinligi
+                },${44 + kutuYuksekligi} ${100 + onYuzGenislik},${56 + kutuYuksekligi}`}
+                fill="#4c76ed"
+              />
+              <rect x="100" y="56" width={onYuzGenislik} height={kutuYuksekligi} rx="6" fill="#2958da" />
+              <polygon
+                points={`100,56 ${100 + yanYuzDerinligi},44 ${100 + onYuzGenislik + yanYuzDerinligi},44 ${100 + onYuzGenislik},56`}
+                fill="#86a8ff"
+              />
+              <rect x={100 + onYuzGenislik / 2 - 24} y={24} width="48" height="22" rx="4" fill="#2958da" />
+              <path
+                d={`M${100 + onYuzGenislik / 2 - 12} 35 h24 a6 6 0 1 1 0 12 h-24 a6 6 0 1 1 0-12`}
+                fill="#dbe6ff"
+              />
+              <rect
+                x={112}
+                y={72}
+                width={clamp(onYuzGenislik - 24, 24, 136)}
+                height={clamp(kutuYuksekligi - 32, 78, 188)}
+                rx="4"
+                fill="#ffffff"
+                fillOpacity="0.12"
+              />
+              <text x="88" y="18" fill="#1e3a8a" fontSize="11" fontWeight="700">
+                Askili ust kapak (Euro slot)
+              </text>
+            </>
+          )}
         </svg>
       </div>
     </div>
   );
+}
+
+function Interactive3DBoxPreview({ model, size }) {
+  const en = parseDimension(size.en);
+  const derinlik = parseDimension(size.derinlik);
+  const yukseklik = parseDimension(size.yukseklik);
+  const [rotation, setRotation] = useState({ x: -18, y: 28 });
+  const [dragging, setDragging] = useState(false);
+  const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
+
+  const dimensions = useMemo(() => {
+    return {
+      w: clamp(110 + en * 6, 120, 220),
+      d: clamp(70 + derinlik * 5, 80, 180),
+      h: clamp(140 + yukseklik * 2.8, 150, 300),
+    };
+  }, [en, derinlik, yukseklik]);
+
+  const onPointerDown = (event) => {
+    setDragging(true);
+    setLastPos({ x: event.clientX, y: event.clientY });
+  };
+
+  const onPointerMove = (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - lastPos.x;
+    const dy = event.clientY - lastPos.y;
+    setRotation((prev) => ({
+      x: clamp(prev.x - dy * 0.35, -50, 50),
+      y: prev.y + dx * 0.45,
+    }));
+    setLastPos({ x: event.clientX, y: event.clientY });
+  };
+
+  const onPointerUp = () => {
+    setDragging(false);
+  };
+
+  const halfW = dimensions.w / 2;
+  const halfD = dimensions.d / 2;
+  const halfH = dimensions.h / 2;
+  const useTexture = model.id !== "wine";
+  const texture = model.gorsel;
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+      <div className="flex items-center justify-between">
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">3B Kutu Onizlemesi</p>
+        <span className="text-xs text-slate-600">
+          {en} x {derinlik} x {yukseklik} cm
+        </span>
+      </div>
+      <p className="mt-1 text-xs text-slate-500">Mouse ile surukleyerek dondurebilirsiniz.</p>
+
+      <div
+        className="mt-3 flex h-[280px] items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white"
+        style={{ perspective: "1200px", cursor: dragging ? "grabbing" : "grab", touchAction: "none" }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerLeave={onPointerUp}
+      >
+        <div
+          className="relative"
+          style={{
+            width: `${dimensions.w}px`,
+            height: `${dimensions.h}px`,
+            transformStyle: "preserve-3d",
+            transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
+            transition: dragging ? "none" : "transform 120ms ease-out",
+          }}
+        >
+          <BoxFace
+            style={{
+              width: `${dimensions.w}px`,
+              height: `${dimensions.h}px`,
+              transform: `translateZ(${halfD}px)`,
+              ...(useTexture
+                ? {
+                    backgroundImage: `url(${texture})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }
+                : {
+                    background: "linear-gradient(135deg, #3559a8, #1f3f82)",
+                  }),
+            }}
+          />
+          <BoxFace
+            style={{
+              width: `${dimensions.w}px`,
+              height: `${dimensions.h}px`,
+              transform: `rotateY(180deg) translateZ(${halfD}px)`,
+              background: "linear-gradient(135deg, #d9d4cc, #c9c2b8)",
+            }}
+          />
+          <BoxFace
+            style={{
+              width: `${dimensions.d}px`,
+              height: `${dimensions.h}px`,
+              transform: `rotateY(90deg) translateZ(${halfW}px)`,
+              ...(useTexture
+                ? {
+                    backgroundImage: `url(${texture})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    filter: "brightness(0.88)",
+                  }
+                : {
+                    background: "linear-gradient(135deg, #4166b8, #27498f)",
+                  }),
+            }}
+          />
+          <BoxFace
+            style={{
+              width: `${dimensions.d}px`,
+              height: `${dimensions.h}px`,
+              transform: `rotateY(-90deg) translateZ(${halfW}px)`,
+              background: "linear-gradient(135deg, #d9d4cc, #bfb8ad)",
+            }}
+          />
+          <BoxFace
+            style={{
+              width: `${dimensions.w}px`,
+              height: `${dimensions.d}px`,
+              transform: `rotateX(90deg) translateZ(${halfH}px)`,
+              background: "linear-gradient(135deg, #efeae1, #d8d1c6)",
+            }}
+          />
+          <BoxFace
+            style={{
+              width: `${dimensions.w}px`,
+              height: `${dimensions.d}px`,
+              transform: `rotateX(-90deg) translateZ(${halfH}px)`,
+              background: "linear-gradient(135deg, #b9b1a6, #a8a092)",
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BoxFace({ style }) {
+  return <div className="absolute left-1/2 top-1/2 border border-black/10 shadow-sm" style={{ ...style, marginLeft: `-${Number.parseFloat(style.width) / 2}px`, marginTop: `-${Number.parseFloat(style.height) / 2}px` }} />;
 }
 
 function parseDimension(value) {
@@ -419,6 +631,21 @@ function parseDimension(value) {
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
+}
+
+function parseSizeFromLabel(label) {
+  const text = String(label ?? "");
+  const match = text.match(/(\d+(?:[.,]\d+)?)\s*cm\s*x\s*(\d+(?:[.,]\d+)?)\s*cm\s*x\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+
+  if (!match) {
+    return { en: 8, derinlik: 8, yukseklik: 8 };
+  }
+
+  return {
+    en: Number.parseFloat(match[1].replace(",", ".")),
+    derinlik: Number.parseFloat(match[2].replace(",", ".")),
+    yukseklik: Number.parseFloat(match[3].replace(",", ".")),
+  };
 }
 
 const kutuModelleri = [
